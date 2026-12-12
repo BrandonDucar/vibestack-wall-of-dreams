@@ -5,6 +5,8 @@ import { assert, layer } from "@effect/vitest"
 import * as KeyValueStore from "effect/persistence/KeyValueStore"
 import { Machine } from "../gen/app.effect.vibe"
 import { greeter, linked, typed } from "../src/greeter.vibe"
+import { Machine as WallMachine } from "../gen/app__wall.effect.vibe"
+import { review, wall } from "../src/wall.vibe"
 
 /** The greeter a page opened now would show. */
 effect function reopened() {
@@ -28,5 +30,26 @@ layer(KeyValueStore.layerMemory)((it) => {
     try (try KeyValueStore.KeyValueStore).set("greeter", JSON.stringify({ name: "Grace", count: -1 }))
     const negative = reopened() catch (error) => error._tag
     try Effect.try(() => assert.deepStrictEqual([again, invalid, negative], [{ name: "Margaret", count: 3 }, "NotAState", "NotAState"]))
+  })
+})
+
+layer(KeyValueStore.layerMemory)((it) => {
+  // spec/app/wall.md, "Story: Review one artwork"
+  it.effect("Review one artwork and refuse its prior approval after reopening", () => effect {
+    const revision = "art-sha256-fixture"
+    const approved = { type: "approve", reviewed: revision }
+    provide wall {
+      const submitted = try review({ type: "submit", revision })
+      const duplicate = try review({ type: "submit", revision })
+      const wrong = try review({ type: "approve", reviewed: "different-revision" })
+      const confirmed = try review(approved)
+      try Effect.try(() => assert.deepStrictEqual([submitted, duplicate, wrong, confirmed], ["applied", "refused", "refused", "applied"]))
+      try review({ type: "withdraw" })
+    }
+    provide Layer.fresh(wall) {
+      const replayed = try review(approved)
+      const stored = try (try WallMachine).get()
+      try Effect.try(() => assert.deepStrictEqual([replayed, stored], ["refused", { phase: "Withdrawn", revision }]))
+    }
   })
 })

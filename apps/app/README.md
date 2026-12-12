@@ -1,4 +1,24 @@
-# @repo/app
+# Wall of Dreams Review
+
+This isolated local app demonstrates a one-artwork review. Submit the fixed
+synthetic piece, approve its exact revision, withdraw it, and replay the same
+approval. The generated Wall machine is the only component that can change its
+state. The gallery is a local preview, not the production Chroma Sand wall.
+
+From the workspace root, generate the spec and start the local app:
+
+```text
+pnpm gen
+pnpm --filter @repo/design-system build
+pnpm --filter @repo/app dev --host 127.0.0.1 --port 5189
+```
+
+With Chromium installed,
+`node evidence/verify-wall.mjs http://127.0.0.1:5189` walks the actual web app,
+reopens it after withdrawal, and projects a receipt through the existing local
+DreamNet Proof Room renderer. The retained stock greeting is at `/example`.
+
+## Stock Example
 
 Hello world: a page that greets a name, typed or carried by a link, says hello and counts the greetings. It is small
 on purpose, and it uses one of each thing Vibestack offers, so that every stage of `pnpm check` has something to

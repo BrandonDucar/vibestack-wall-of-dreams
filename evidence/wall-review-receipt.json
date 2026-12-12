@@ -1,0 +1,45 @@
+{
+  "schema": "dreamnet.wall-review-proof.v1",
+  "scope": "LOCAL_SYNTHETIC",
+  "revision": "sha256:fc7f207501cfbfd2b0453b88d311654cc85882c3544370ee80945c7b0eef4252",
+  "artRevision": "sha256:1b91d2d61eb6106a53c697532bafce6741704d6f66f5a3a3eabb0cd33a188aaa",
+  "pins": {
+    "spec/app/wall.md": "sha256:98866a86d047d426c019342dd302a79cbfa2fe50d2047ee6dc9044e0869f20bc",
+    "apps/app/src/wall.vibe": "sha256:e792919c5b694da6c38a13e9b278926096c869da6942736258e4894e4b25538c",
+    "apps/app/src/WallOfDreams.tsx": "sha256:84c58636f2bf2e377922edbd84ffb769907c60f031921f996556db8cca1da242",
+    "apps/app/src/main.tsx": "sha256:97464f4582ef1a9bf68273b64142cef831653ed0a30076e0887bea149d924e6c",
+    "apps/app/public/tidal-signal.webp": "sha256:1b91d2d61eb6106a53c697532bafce6741704d6f66f5a3a3eabb0cd33a188aaa"
+  },
+  "observed": [
+    {
+      "phase": "Empty",
+      "galleryVisible": false
+    },
+    {
+      "phase": "Pending",
+      "galleryVisible": false
+    },
+    {
+      "phase": "Approved",
+      "galleryVisible": true
+    },
+    {
+      "phase": "Withdrawn",
+      "galleryVisible": false
+    },
+    {
+      "phase": "Withdrawn",
+      "galleryVisible": false
+    },
+    {
+      "phase": "Withdrawn",
+      "galleryVisible": false
+    }
+  ],
+  "refusal": "refused",
+  "recordedAt": "2026-11-23T03:41:11.597Z",
+  "posts": 0,
+  "queueWrites": 0,
+  "productionWrites": 0,
+  "authorityGranted": false
+}
