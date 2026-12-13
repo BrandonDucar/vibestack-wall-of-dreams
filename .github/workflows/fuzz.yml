@@ -31,7 +31,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           BRANCH: fuzz/${{ github.run_id }}
         run: |
-          git add ':(glob)**/test/counterexamples/**'
+          mapfile -d '' files < <(git ls-files --others --modified -z -- ':(glob)**/test/counterexamples/**')
+          (( ${#files[@]} )) || exit 0
+          git add -- "${files[@]}"
           git diff --cached --quiet && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

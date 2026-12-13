@@ -78,7 +78,7 @@
     },
     "spec/app/index.md": {
       "@document": [
-        "608108f58342"
+        "3e0c96200cf9"
       ],
       "## Story: Say hello": [
         "d8f0f549d499"
@@ -127,6 +127,38 @@
         "e3b0c44298fc",
         "43b6420577ac",
         "c4404bb2e91c"
+      ]
+    },
+    "spec/app/wall.md": {
+      "@document": [
+        "8bb56c586de2"
+      ],
+      "## Story: Review one artwork": [
+        "097abf5ee627"
+      ],
+      "Story: Review one artwork / A wall slot starts empty": [
+        "ab51b99fde6c",
+        "134d25d88dad"
+      ],
+      "Story: Review one artwork / The first submission waits for review": [
+        "0afcc6f474b9",
+        "c6503a49894d",
+        "a5d12f7edec8"
+      ],
+      "Story: Review one artwork / Approval applies only to the exact pending revision": [
+        "eeab7d45ed7e",
+        "6c2468679421",
+        "a5d12f7edec8"
+      ],
+      "Story: Review one artwork / Withdrawal is final for this slot": [
+        "88d8778e2b58",
+        "5fbef6e82856",
+        "da4eafe95cef"
+      ],
+      "Story: Review one artwork / Only an approved artwork appears on the gallery": [
+        "09614bb98466",
+        "f11459738f92",
+        "a5d12f7edec8"
       ]
     },
     "spec/index.md": {
